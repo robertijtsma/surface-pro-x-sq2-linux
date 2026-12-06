@@ -2,6 +2,12 @@
 
 All notable hardware enablement milestones for **Surface Pro X SQ2 (`SC8180X` / Linux 7.3 ARM64)** are documented in this file.
 
+## [Unreleased] — Mainline Linux Kernel Upstream Milestones (`torvalds/linux`)
+
+- **Merged in `netdev/net-next.git` (`main`)**: `net: ipa: add Qualcomm SC8180X (IPA v4.1) support` (`46cc04db0cb0`, `b6515b7ef3c9`, `294cb48bac47`), plus 3-patch post-review follow-up (`qcom-ipa-sc8180x-qsb`).
+- **Merged in `media.git/next` (4/5 patches)**: `media: qcom: camss` VFE/CSID/video stream & cleanup fixes (`e4912b440ab9`, `219cdb69090c`, `e7c03fedf123`, `c5cc8968a112`).
+- **11 active/merged mainline patch series** tracked in [`docs/MAINLINE_UPSTREAM.md`](docs/MAINLINE_UPSTREAM.md), including `drm/msm/dpu` SC8180X resume (`Reviewed-by: Konrad Dybcio`), `ov7251 v4` (`Reviewed-by: Andy Shevchenko`, `Tested-by: Antoine Pichot`), `sc8180x-dts-ipa v4` (`Reviewed-by: Konrad Dybcio`), `iio: light: tcs3430 v5` (`Reviewed-by: Krzysztof Kozlowski`), `drm/msm/dp v4`, `camss` Titan 17x, `remoteproc` SLPI, and `soundwire: qcom`.
+
 ## [v1.8.1] — Critical Hotfix: Remove Broken `sq2_s2idle_pm` Module
 
 ### Removed / Fixed

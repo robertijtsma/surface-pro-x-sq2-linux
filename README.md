@@ -52,6 +52,22 @@ Kernel patches, Device Tree definitions, out-of-tree rail controllers, `libcamer
 | [`#51`](https://github.com/linux-surface/surface-pro-x/issues/51) | **Display / DPU / USB-C DisplayPort Alt Mode & Adreno 685 GMEM/HWCG** | [`patches/0005`](patches/0005-platform-surface-aggregator-registry-spx-usc.patch), [`patches/0007`](patches/0007-drm-msm-a680-gmem-hwcg-mmio-and-dpu-dp-fixes.patch), [`drivers/surface_typec/`](drivers/surface_typec/), [`dts/sc8180x-surface-pro-x-sq2-typec-dp.dtsi`](dts/sc8180x-surface-pro-x-sq2-typec-dp.dtsi) |
 | [`linux-surface#1656`](https://github.com/linux-surface/linux-surface/issues/1656) | **Surface Slim Pen 2 Bluetooth auto-reconnect, Tactile Haptics (`UsagePage 0x0E`) & White Hover Dot** | [`configs/bluetooth/main.conf.snippet`](configs/bluetooth/main.conf.snippet), [`daemons/pen/surface-pen-blelc-setup`](daemons/pen/surface-pen-blelc-setup), [`daemons/pen/surface-pen-haptics`](daemons/pen/surface-pen-haptics), [`daemons/pen/mutter-5215-nullguard.c`](daemons/pen/mutter-5215-nullguard.c), [`extensions/surface-pen-dot@linux-surface/`](extensions/surface-pen-dot@linux-surface/), [`docs/SLIM_PEN_2_BLUETOOTH.md`](docs/SLIM_PEN_2_BLUETOOTH.md) |
 
+## Mainline Linux Kernel Upstream Status (`torvalds/linux`)
+
+**11 patch series (34 patches)** from this bring-up are live on `lore.kernel.org` — see the full [Mainline Upstream Tracker & Roadmap](docs/MAINLINE_UPSTREAM.md):
+
+| Series | Subsystem | Status |
+|---|---|---|
+| [**`net: ipa` — Qualcomm SC8180X (IPA v4.1) support (`v2`, 3 patches)**](https://lore.kernel.org/r/20261126-qcom-ipa-sc8180x-v2-0-89eba621da95@gmail.com) | `netdev/net-next` | **Merged in `net-next`** (`46cc04db0cb0`..`294cb48bac47`) |
+| [**`media: qcom: camss` — VFE/CSID/video fixes (`v2`, 5 patches)**](https://lore.kernel.org/r/20261124-camss-fixes-v2-0-231a5523cd59@gmail.com) | `linux-media` | **4/5 Merged in `media.git/next`** (`e4912b44`..`c5cc8968`) |
+| [**`drm/msm/dpu: sc8180x` — DP PHY `MDP_DP_PHY_INTF_SEL` resume**](https://lore.kernel.org/r/20261124-drm-msm-dpu-sc8180x-resume-v1-1-a6201f43136d@gmail.com) | `dri-devel` / `msm` | **Approved** (`Reviewed-by: Konrad Dybcio`) |
+| [**`media: i2c: ov7251` — reset settle, autosuspend & non-continuous clock (`v4`, 4 patches)**](https://lore.kernel.org/r/20261206-ov7251-strobe-ncont-v4-0-f4562c3cf5b5@gmail.com) | `linux-media` / `dt` | `Reviewed-by: Andy Shevchenko` · `Tested-by: Antoine Pichot` |
+| [**`arm64: dts: qcom: sc8180x` — IMEM & IPA SoC nodes (`v4`, 3 patches)**](https://lore.kernel.org/r/20261206-sc8180x-dts-ipa-v4-0-ec706490b5bc@gmail.com) | `linux-arm-msm` / `dt` | `Reviewed-by: Konrad Dybcio` (IMEM) |
+| [**`iio: light: tcs3430` — ams OSRAM CIE 1931 XYZ & ALS driver (`v5`, 2 patches)**](https://lore.kernel.org/r/20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com) | `linux-iio` / `dt` | `Reviewed-by: Krzysztof Kozlowski` (DT) |
+| [**`drm/msm/dp` — AUX reset & `HPD_REFTIMER` fixes (`v4`, 4 patches)**](https://lore.kernel.org/r/20261206-drm-msm-dp-aux-resume-v4-0-d5de744e8e45@gmail.com) | `dri-devel` / `msm` | Under review (`v4` 4-patch split) |
+| [**`net: ipa` — IPA v4.1 post-review QSB & register/data cleanups (`v1`, 3 patches)**](https://lore.kernel.org/r/20261206-qcom-ipa-sc8180x-qsb-v1-0-07c845ffa369@gmail.com) | `netdev/net-next` | Under review (`Suggested-by: Alex Elder`) |
+| [**`camss` Titan 17x (`v1`, 5)**](https://lore.kernel.org/r/20261127-camss-titan17x-fixes-v1-0-541ab39e5889@gmail.com) · [**`remoteproc` SLPI (`v1`, 2)**](https://lore.kernel.org/r/20261122-sc8180x-slpi-v1-0-345903fafc96@gmail.com) · [**`soundwire` QCOM (`v2`, 2)**](https://lore.kernel.org/r/20261126-qcom-soundwire-fixes-v2-0-07075d571c6c@gmail.com) | `media` / `qcom` / `sound` | Under upstream review |
+
 ## Key Technical Highlights
 
 - **All 3 cameras + all 3 hardware LEDs verified end-to-end (20/20 frames each)**:
@@ -135,6 +151,7 @@ docs/       Hardware reference notes & build/installation guide
 ## Documentation
 
 - [Live Project Site (GitHub Pages)](https://robertijtsma.github.io/surface-pro-x-sq2-linux/)
+- [Mainline Linux Kernel Upstream Tracker & Roadmap (`torvalds/linux`)](docs/MAINLINE_UPSTREAM.md)
 - [SQ1 vs. SQ2 Compatibility Matrix](docs/SQ1_VS_SQ2.md)
 - [Camera Hardware Notes (CSIPHY, SMMU, SPMI, Titan 175, DebayerEGL)](docs/CAMERA_HARDWARE.md)
 - [Venus 4K Hardware Video Decode Notes (Iris1, HFI4, EL1 PAS 9)](docs/VENUS_VIDEO_DECODE.md)
