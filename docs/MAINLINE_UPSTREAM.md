@@ -2,7 +2,7 @@
 
 All hardware enablement and bugfixes developed on live **Microsoft Surface Pro X SQ2 (`Qualcomm SC8180X`, `carina`)** hardware are being upstreamed step by step to mainline Linux (`torvalds/linux`) as clean, atomic subsystem series on `lore.kernel.org`, coordinated with active community and Qualcomm series.
 
-## 1. Active & Merged Mainline Patch Series (`Robert Ijtsma` — 14 Series, 37 Patches)
+## 1. Active & Merged Mainline Patch Series (`Robert Ijtsma` — 15 Series, 38 Patches)
 
 | # | Series | Subsystem Tree | Patches | Status | `lore.kernel.org` / Upstream Link |
 |---|---|---|---|---|---|
@@ -20,6 +20,7 @@ All hardware enablement and bugfixes developed on live **Microsoft Surface Pro X
 | 12 | **`arm64: dts: qcom: sc8180x`: Camera Control Interface (`cci0` & `cci1`) support (`v2`)** | `linux-i2c` / `msm` / `dt` | 2 | **Under review (`v2`)** — `Reviewed-by:` Vladimir Zapolskiy (`1/2`), `bias-disable` per Loic Poulain | [lore](https://lore.kernel.org/r/20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com) |
 | 13 | **`clk: qcom: dispcc-sm8250`: `clk_rcg2_shared_no_init_park_ops` for `mdp_clk_src` (`v1`)** | `linux-clk` / `msm` | 1 | **Under review (`v1`)** — prevents boot-splash MDP FIFO underrun on `2880x1920` UEFI handoff | [lore](https://lore.kernel.org/r/20261207-clk-dispcc-sm8250-mdp-no-init-park-v1-1-fc8847e5dc3d@gmail.com) |
 | 14 | **`arm64: dts: qcom: sc8180x`: SLIMbus (`slim`/`slimbam`) & ADSP APR audio services (`v2`)** | `linux-arm-msm` / `sound` / `dt` | 2 | **Under review (`v2`)** — SID mask `0x8` & `23` SLIMBAM pipes (`0x2a000`) per Konrad Dybcio | [lore](https://lore.kernel.org/r/20261207-sc8180x-audio-dts-v2-0-76fa3de4de5c@gmail.com) |
+| 15 | **`regulator: qcom-rpmh`: support XOB-configured LDO and SMPS rails via `cmd-db` (`v1`)** | `regulator` / `msm` | 1 | **Under review (`v1`)** — honors `cmd-db` VRM `v1.0+` `XOB` (`aux_data = 2`) on `ldoe14`, `smpc8`, `ldoc1`, `ldoc8`, `ldoe7`, `ldoe15` | [lore](https://lore.kernel.org/r/20261207-qcom-rpmh-regulator-xob-v1-1-be75eba9b1ba@gmail.com) |
 | — | **`remoteproc: qcom`: SC8180X SLPI DSP support (`v1`)** | `remoteproc` / `qcom` | 2 | **Withdrawn** in favor of Val Packett's earlier `SC8180X SLPI v2` ([lore](https://lore.kernel.org/r/20261104080200.135431-1-val@packett.cool)) | [lore](https://lore.kernel.org/r/20261122-sc8180x-slpi-v1-0-345903fafc96@gmail.com) |
 
 ---

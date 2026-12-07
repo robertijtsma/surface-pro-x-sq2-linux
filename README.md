@@ -54,7 +54,7 @@ Kernel patches, Device Tree definitions, out-of-tree rail controllers, `libcamer
 
 ## Mainline Linux Kernel Upstream Status (`torvalds/linux`)
 
-**14 active/merged patch series (37 patches)** from this bring-up are live on `lore.kernel.org` alongside coordinated community and Qualcomm series (such as Val Packett's Surface Pro X base DTS, SLPI `v2` & Adreno 685, Tawheed Makhdoomi's `panel-edp` & `spi-hid`, and Qualcomm's `qcom.tz.tpm v5`) — see the full [Mainline Upstream Tracker & Roadmap](docs/MAINLINE_UPSTREAM.md):
+**15 active/merged patch series (38 patches)** from this bring-up are live on `lore.kernel.org` alongside coordinated community and Qualcomm series (such as Val Packett's Surface Pro X base DTS, SLPI `v2` & Adreno 685, Tawheed Makhdoomi's `panel-edp` & `spi-hid`, and Qualcomm's `qcom.tz.tpm v5`) — see the full [Mainline Upstream Tracker & Roadmap](docs/MAINLINE_UPSTREAM.md):
 
 | Series | Subsystem | Status |
 |---|---|---|
@@ -67,7 +67,7 @@ Kernel patches, Device Tree definitions, out-of-tree rail controllers, `libcamer
 | [**`drm/msm/dp` — AUX reset & `HPD_REFTIMER` fixes (`v4`, 4 patches)**](https://lore.kernel.org/r/20261206-drm-msm-dp-aux-resume-v4-0-d5de744e8e45@gmail.com) | `dri-devel` / `msm` | Under review (`v4` 4-patch split) |
 | [**`net: ipa` — IPA v4.1 post-review QSB & register/data cleanups (`v1`, 3 patches)**](https://lore.kernel.org/r/20261206-qcom-ipa-sc8180x-qsb-v1-0-07c845ffa369@gmail.com) | `netdev/net-next` | Under review (`Suggested-by: Alex Elder`) |
 | [**`arm64: dts: qcom: sc8180x` — SLIMbus & ADSP APR audio (`v2`, 2)**](https://lore.kernel.org/r/20261207-sc8180x-audio-dts-v2-0-76fa3de4de5c@gmail.com) · [**CCI (`v2`, 2)**](https://lore.kernel.org/r/20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com) | `msm` / `sound` / `i2c` | `Reviewed-by: Vladimir Zapolskiy` (CCI DT) |
-| [**`dispcc-sm8250` `no_init_park` (`v1`, 1)**](https://lore.kernel.org/r/20261207-clk-dispcc-sm8250-mdp-no-init-park-v1-1-fc8847e5dc3d@gmail.com) · [**`ov13858` min gain (`v2`, 1)**](https://lore.kernel.org/r/20261207-ov13858-min-gain-v2-1-ca4c3bf897f2@gmail.com) · [**`camss` Titan 17x (`v1`, 5)**](https://lore.kernel.org/r/20261127-camss-titan17x-fixes-v1-0-541ab39e5889@gmail.com) · [**`soundwire` (`v2`, 2)**](https://lore.kernel.org/r/20261126-qcom-soundwire-fixes-v2-0-07075d571c6c@gmail.com) | `clk` / `media` / `sound` | Under upstream review |
+| [**`qcom-rpmh-regulator` XOB (`v1`, 1)**](https://lore.kernel.org/r/20261207-qcom-rpmh-regulator-xob-v1-1-be75eba9b1ba@gmail.com) · [**`dispcc-sm8250` `no_init_park` (`v1`, 1)**](https://lore.kernel.org/r/20261207-clk-dispcc-sm8250-mdp-no-init-park-v1-1-fc8847e5dc3d@gmail.com) · [**`ov13858` min gain (`v2`, 1)**](https://lore.kernel.org/r/20261207-ov13858-min-gain-v2-1-ca4c3bf897f2@gmail.com) · [**`camss` Titan 17x (`v1`, 5)**](https://lore.kernel.org/r/20261127-camss-titan17x-fixes-v1-0-541ab39e5889@gmail.com) · [**`soundwire` (`v2`, 2)**](https://lore.kernel.org/r/20261126-qcom-soundwire-fixes-v2-0-07075d571c6c@gmail.com) | `regulator` / `clk` / `media` / `sound` | Under upstream review |
 
 ## Key Technical Highlights
 
