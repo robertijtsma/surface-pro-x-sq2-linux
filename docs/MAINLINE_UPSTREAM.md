@@ -1,8 +1,8 @@
 # Mainline Linux Kernel Upstream Tracker (`torvalds/linux`)
 
-All hardware enablement and bugfixes developed on live **Microsoft Surface Pro X SQ2 (`Qualcomm SC8180X`, `carina`)** hardware are being upstreamed step by step to mainline Linux (`torvalds/linux`) as clean, atomic subsystem series on `lore.kernel.org`, coordinated with active community series.
+All hardware enablement and bugfixes developed on live **Microsoft Surface Pro X SQ2 (`Qualcomm SC8180X`, `carina`)** hardware are being upstreamed step by step to mainline Linux (`torvalds/linux`) as clean, atomic subsystem series on `lore.kernel.org`, coordinated with active community and Qualcomm series.
 
-## 1. Active & Merged Mainline Patch Series (`Robert Ijtsma` — 12 Series, 34 Patches)
+## 1. Active & Merged Mainline Patch Series (`Robert Ijtsma` — 14 Series, 37 Patches)
 
 | # | Series | Subsystem Tree | Patches | Status | `lore.kernel.org` / Upstream Link |
 |---|---|---|---|---|---|
@@ -18,19 +18,21 @@ All hardware enablement and bugfixes developed on live **Microsoft Surface Pro X
 | 10 | **`soundwire: qcom`: WCD AHB bridge serialization & FIFO init (`v2`)** | `soundwire` | 2 | **Under review (`v2`)** | [lore](https://lore.kernel.org/r/20261126-qcom-soundwire-fixes-v2-0-07075d571c6c@gmail.com) |
 | 11 | **`media: i2c: ov13858`: clamp minimum analogue (`0x80`) & digital (`1024`) gain to `1.0x` (`v1`)** | `linux-media` | 1 | **Under review (`v1`)** — prevents `< 1.0x` register wraparound / black frames under SoftISP AGC | [lore](https://lore.kernel.org/r/20261207-ov13858-min-gain-v1-1-92e5063f7846@gmail.com) |
 | 12 | **`arm64: dts: qcom: sc8180x`: Camera Control Interface (`cci0` & `cci1`) support (`v1`)** | `linux-i2c` / `msm` / `dt` | 2 | **Under review (`v1`)** — `qcom,sc8180x-cci` binding + `cci0` (`0x0ac4a000`), `cci1` (`0x0ac4b000`) & TLMM pinctrl | [lore](https://lore.kernel.org/r/20261207-sc8180x-cci-v1-0-ecab520a9597@gmail.com) |
+| 13 | **`clk: qcom: dispcc-sm8250`: `clk_rcg2_shared_no_init_park_ops` for `mdp_clk_src` (`v1`)** | `linux-clk` / `msm` | 1 | **Under review (`v1`)** — prevents boot-splash MDP FIFO underrun on `2880x1920` UEFI handoff | [lore](https://lore.kernel.org/r/20261207-clk-dispcc-sm8250-mdp-no-init-park-v1-1-fc8847e5dc3d@gmail.com) |
+| 14 | **`arm64: dts: qcom: sc8180x`: SLIMbus (`slim`/`slimbam`) & ADSP APR audio services (`v1`)** | `linux-arm-msm` / `sound` / `dt` | 2 | **Under review (`v1`)** — `slimbam` (`0x17184000`), `slim` (`0x171c0000`) & ADSP `apr` (`q6core`/`q6afe`/`q6asm`/`q6adm`) | [lore](https://lore.kernel.org/r/20261207-sc8180x-audio-dts-v1-0-cfdf058c6e54@gmail.com) |
 | — | **`remoteproc: qcom`: SC8180X SLPI DSP support (`v1`)** | `remoteproc` / `qcom` | 2 | **Withdrawn** in favor of Val Packett's earlier `SC8180X SLPI v2` ([lore](https://lore.kernel.org/r/20261104080200.135431-1-val@packett.cool)) | [lore](https://lore.kernel.org/r/20261122-sc8180x-slpi-v1-0-345903fafc96@gmail.com) |
 
 ---
 
-## 2. Coordinated Community Series & Remaining Mainline Roadmap
+## 2. Coordinated Community & Qualcomm Series (`lore.kernel.org`)
 
-### Active Community Series (`lore.kernel.org`)
 - **Surface Pro X Base DTS (`cambria` / `carina` / `caspar`), SSAM Registry, RTC & QSEECOM**: Posted by **Val Packett** ([`[PATCH 0/5]`](https://lore.kernel.org/r/20261104070441.74127-1-val@packett.cool)); SQ2 LTE (`carina`) DMI CHIDs & DT review feedback (`&qupv3_id_2`, GPIO 121 Hall lid switch, 3.15 GHz CPU4 OPPs) provided ([lore](https://lore.kernel.org/all/CAPcTEm9F+Cu2SQdpeYxK-_XrUt1G3xSEgeDn3RQT-tk-Bu+dkQ@mail.gmail.com/)).
-- **SC8180X SLPI Remoteproc & FastRPC**: Posted by **Val Packett** ([`[PATCH v2 0/2]`](https://lore.kernel.org/r/20261104080200.135431-1-val@packett.cool)).
+- **SC8180X SLPI Remoteproc/FastRPC, `MM0` BCM Keepalive & Adreno 685 (`a680_hwcg` / GMEM)**: Posted by **Val Packett** (`[PATCH v2 0/2]` SLPI, `[PATCH 0/4]` `drm/msm/a6xx`, `[PATCH]` `interconnect: qcom: sc8180x`).
+- **Qualcomm TEE Firmware TPM 2.0 (`qcom.tz.tpm`)**: Posted by **Kuldeep Singh** (Qualcomm, `[PATCH v5 0/3] Add TPM support via Qualcomm TEE TPM TA`).
 - **eDP Panel (`LP129WT112684`), `spi-hid` SPX Touch Digitizer & `ath10k` WCN3990 WPA3 PMF**: Posted by **Tawheed Makhdoomi** (`drm/panel-edp`, `HID: spi-hid` RFC).
 - **OmniVision OV13858 DT Binding, Regulators & 15.5× Max Gain**: Posted by **George Neacsu** (`[PATCH v2 0/2]`) and **Sergey Lebedev** (`[PATCH v5]` + `[PATCH v3]`), complemented by our `1.0x` minimum-gain clamp (`#11` above).
 - **`SM8150` CAMSS + `phy-qcom-mipi-csi2` (Titan 175)**: Posted by **Andrew Gigena** ([`[PATCH v3 0/7]`](https://lore.kernel.org/r/20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev)).
 
-### Remaining Follow-Up Upstream Work
+### Remaining Follow-Up Upstream Work (Post-Base Landing)
 1. **`SC8180X` CSI2-PHY (`qcom,sc8180x-csi2-phy`) & CAMSS (`qcom,sc8180x-camss`)**: Build on top of Andrew Gigena's `SM8150` `phy-qcom-mipi-csi2` / Titan 175 series, our `sc8180x-cci` (`#12`), and our `camss-titan17x-fixes` (`#9`).
-2. **Audio (`ASoC` SC8180X SoundCard + WCD934x / WSA8815 / LPASS DT)**, **USB-C DP Alt Mode (`surface_typec`, in coordination with Val Packett)**, **Iris 1 / HFI4 Video Decoder (`0x0aa00000`)**, **QSEE fTPM 2.0**, and **SQ2 (`carina`) board DTS enablement** (`&ipa` 4G LTE, `tcs3430@39` ALS, `&remoteproc_slpi`, cameras, audio, and touchscreen) once the base DTS lands.
+2. **RPMh `ldoe14` XOB / SPMI Camera LDO Rails, USB-C DP Alt Mode (`surface_typec`, with author Val Packett), Iris 1 / HFI4 Video Decoder (`0x0aa00000`), and SQ2 (`carina`) Board DTS Enablement** (`microsoft,surface-pro-x-sndcard` with `qcom,sdm845-sndcard` fallback, `&ipa` 4G LTE, `tcs3430@39` ALS, `&slim`/`wcd9340`/`wsa8815` audio, cameras, and `spi-hid` PM/D0 fixes) once the base series land.
